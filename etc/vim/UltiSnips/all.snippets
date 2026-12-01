@@ -97,3 +97,13 @@ title:[title]
 )
 #title()
 endsnippet
+
+snippet pylogging "setup logging in python"
+import logging
+logging.basicConfig(
+filename=os.path.expanduser('~/tmp/tmp.log'),
+level=logging.INFO,
+format="%(asctime)s[%(levelname)s]%(message)s",
+datefmt='%Y%m%d %H:%M:%S'
+)
+endsnippet

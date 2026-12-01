@@ -266,9 +266,12 @@ function! s:Deinplugins()
   call dein#add('thesis/vim-solidity',{'if':l:nn,'merged':0})
   call dein#add('kaarmu/typst.vim',{'if':l:nn,'merged':0})
   call dein#add('liuchengxu/vista.vim',{'if':l:nn,'merged':0})
+  " llm
   " do :Ollama enable when "ollama serve" running
   " ~/.vim/config/ollama.vim
   call dein#add('gergap/vim-ollama',{'if':l:nn,'merged':0})
+  " or fim
+  " call dein#add('ggml-org/llama.vim',{'if':l:nn,'merged':0})
 """" call dein#add('github/copilot.vim',{'if':l:nn,'merged':0})
 "call dein#add('liuchengxu/vim-clap',{'if':l:nn,'merged':0}) " vim-clap still beta support treesitter in vim
 "call dein#add('kana/vim-textobj-user',{'if':l:nn,'merged':0})
@@ -1172,8 +1175,19 @@ nnoremap sgf yy:call EfileInline("<C-R>"<BS>")<cr>
 function! EfileInline(filename)
     :exe "e ". fnameescape(a:filename)
 endfunction
-""" `SA`: ai explain current line
+""" `SA`: ai explain current line using gh LLM
 nmap SA :Redir !gh models run openai/gpt-4o-mini "Please explain: <C-R><C-L>"<CR>
+""" `SQ`: join lines and send to local 'llm server'
+vnoremap SQ :call term_start("ai ".JoinVisual())<CR>
+""" `sq`: join lines and place text into clipboard to paste at nearby llm
+vnoremap <silent> sq :call setreg("+",JoinVisual())<CR>
+function! JoinVisual() range
+  let l:saved_reg = @"
+  execute "normal! vgvy"
+  let l:res = substitute(getreg('"'), "\n", " ", "")
+  let @" = l:saved_reg
+  return l:res
+endfunction
 
 " read from a ex or shell command into a new scratch buffer
 function! s:Redir(cmd)
@@ -1852,7 +1866,8 @@ map <silent> SI :py3 py3_blender_imports()<CR>
 py3 << EOF
 import re, string
 def PLines(rngstr,which):
-  ll = rngstr.splitlines()
+  rng = rngstr.replace('•','-').replace('—',' - ').replace(',"','",').replace('."','".').replace("e.g.","eg")
+  ll = rng.splitlines()
   oi = None
   lns = []
   indent = ""
@@ -1862,7 +1877,7 @@ def PLines(rngstr,which):
       break
     if notempty:
       i = 0
-      while (l[i] in '•.*-+ ') or l[i].isdigit() or l[i]=='\t': i = i+1
+      while (l[i] in '.*-+ ') or l[i].isdigit() or l[i]=='\t': i = i+1
       if oi is None:
         oi = i
         indent = l[:i]
@@ -1877,13 +1892,13 @@ def PLines(rngstr,which):
   skipback = [('αnT',"n't"),('αsS',"'s"),("αvE","'ve"),('αhH','-')]
   for s in skip:
     tail = re.sub(*s,org)
-  pp = ")]}!?,.:;\—" # 7 or default
+  pp = ")]}!?,.:;" # 7 or default
   if which == 8:
     pp = ".,!?:"
   if which == 9:
     pp = "."
   reslns = []
-  p = re.compile("[" + re.escape(pp) + "]+ ")
+  p = re.compile("[" + re.escape(pp) + "]+")
   while True:
     m = p.search(tail)
     if not m:

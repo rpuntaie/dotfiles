@@ -733,6 +733,7 @@ fi
 #PKG: paprefs
 #PKG: lv2
 #PKG: jack2
+#PKG: sox
 #PKG: fluidsynth
 #PKG: a2jmidid
 #PKG: adlplug
@@ -1166,6 +1167,7 @@ fi
 #PKG: python-huggingface-hub
 #PKG: python-uv
 #PKG: python-cupy
+#PKG: python-loguru
 #PKG: python-safetensors
 #PKG: cuda
 #PKG: python-pytorch-opt-cuda

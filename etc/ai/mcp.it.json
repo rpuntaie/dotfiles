@@ -1,0 +1,9 @@
+{
+ "mcpServers": {
+    "gov-it-legal": {
+      "command": "/home/roland/msrc/gov-it-legal-mcp/.venv/bin/python3",
+      "args": ["server.py"],
+      "cwd": "/home/roland/msrc/gov-it-legal-mcp"
+    }
+  }
+}

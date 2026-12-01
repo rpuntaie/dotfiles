@@ -21,7 +21,9 @@ alias dc='docker-compose'
 alias t='mpv'
 alias rm=trash
 #~/.local/share/Trash/
-#command rm # for real rm
+#trash-empty
+#command rm or \rm for real rm
+alias timestamp='date +%s%3N'
 
 alias pipiu='pip install --user'
 alias pipui='sudo pip uninstall'
@@ -65,6 +67,8 @@ alias sp='sudo pacman'
 alias spsyu='sudo pacman -Sy; sudo pacman -S archlinux-keyring; sudo pacman -Su'
 
 alias mutt='neomutt'
+alias heremutt='neomutt -n -F /dev/null -R -f'
+
 alias gm='mw'
 
 #black background
